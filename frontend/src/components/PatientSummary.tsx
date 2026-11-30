@@ -9,7 +9,7 @@ interface PatientSummaryProps {
 
 export const PatientSummary: React.FC<PatientSummaryProps> = ({ patient, metadata, isSyntheticDemo = false }) => {
   return (
-    <div className="border p-4 mb-6 rounded bg-gray-50 text-sm">
+    <div className="hs-card p-5 text-sm">
       <div className="flex flex-wrap items-center gap-2 mb-2">
         <h2 className="font-semibold text-base">Extraction Summary & Patient Info</h2>
         {isSyntheticDemo && (

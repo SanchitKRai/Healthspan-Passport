@@ -291,7 +291,7 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
   };
 
   return (
-    <div className="border border-slate-200 p-6 rounded-lg mb-8 bg-white shadow-sm">
+    <div className="hs-card p-6">
       {backendUnreachable && (
         <div className="mb-4 p-3 rounded border border-amber-300 bg-amber-50 text-amber-900 text-xs flex flex-wrap items-center justify-between gap-2">
           <span>{API_CONFIG_ERROR || BACKEND_UNREACHABLE_MESSAGE}</span>
