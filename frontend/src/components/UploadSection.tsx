@@ -12,6 +12,7 @@ import { SampleReportItem, ExtractionResponse } from "../types/biomarker";
 interface UploadSectionProps {
   onExtractionSuccess: (data: ExtractionResponse, isSyntheticDemo?: boolean) => void;
   allowCloudLlm?: boolean;
+  onCloudCall?: () => void;
 }
 
 interface OutboundPreview {
@@ -27,6 +28,7 @@ interface OutboundPreview {
 export const UploadSection: React.FC<UploadSectionProps> = ({
   onExtractionSuccess,
   allowCloudLlm = false,
+  onCloudCall,
 }) => {
   const [file, setFile] = useState<File | null>(null);
   const [sampleReports, setSampleReports] = useState<SampleReportItem[]>([]);
@@ -94,6 +96,13 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
 
       setBackendUnreachable(false);
       const result: ExtractionResponse = await response.json();
+      if (
+        useCloud &&
+        result.extraction_metadata?.model_used &&
+        !result.extraction_metadata.model_used.startsWith("local")
+      ) {
+        onCloudCall?.();
+      }
       onExtractionSuccess(result, false);
     } catch (err: unknown) {
       if (isNetworkUnreachableError(err)) {
@@ -133,6 +142,13 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
 
       setBackendUnreachable(false);
       const result: ExtractionResponse = await response.json();
+      if (
+        useCloud &&
+        result.extraction_metadata?.model_used &&
+        !result.extraction_metadata.model_used.startsWith("local")
+      ) {
+        onCloudCall?.();
+      }
       onExtractionSuccess(result, true);
     } catch (err: unknown) {
       if (isNetworkUnreachableError(err)) {

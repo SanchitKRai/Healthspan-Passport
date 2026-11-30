@@ -16,12 +16,15 @@ from app.schemas.biomarker import (
     ExplanationRequest,
     ExplanationResponse,
     ClinicalExportRequest,
+    NextStepsRequest,
+    NextStepsResponse,
 )
 from app.extraction.extractor import MAX_UPLOAD_BYTES, extract_text_from_file
 from app.llm.client import extract_biomarkers_with_llm, prepare_outbound_extraction_text
 from app.llm.chat import ChatRequest, ChatResponse, answer_health_question
 from app.core.normalizer import normalize_biomarker
 from app.core.phenoage import calculate_phenoage, evaluate_risk_flags
+from app.core.next_steps import compute_next_steps, get_emergency_safety_text
 from app.core.explainer import generate_bilingual_explanation
 from app.core.exporter import generate_clinician_pdf, generate_fhir_bundle
 
@@ -227,6 +230,7 @@ def analyze_biomarkers(req: AnalysisRequest) -> AnalysisResponse:
     pheno_result = PhenoAgeResult(**pheno_res_dict)
     flags_list = evaluate_risk_flags(risk_inputs, sex=req.patient_gender)
     risk_flags = [RiskFlagItem(**f) for f in flags_list]
+    next_steps = compute_next_steps(req.biomarkers, {"gender": req.patient_gender})
 
     return AnalysisResponse(
         chronological_age=req.chronological_age,
@@ -235,6 +239,21 @@ def analyze_biomarkers(req: AnalysisRequest) -> AnalysisResponse:
         risk_flags=risk_flags,
         normalized_biomarkers=normalized_list,
         population_caveat=POPULATION_CAVEAT_NOTE,
+        next_steps=next_steps,
+        emergency_safety_text=get_emergency_safety_text(),
+    )
+
+
+@app.post("/api/next-steps", response_model=NextStepsResponse)
+def evaluate_next_steps(req: NextStepsRequest) -> NextStepsResponse:
+    """Deterministically evaluate tiered follow-up steps from confirmed biomarkers."""
+    patient_ctx = req.patient_info if req.patient_info is not None else {"gender": req.patient_gender}
+    if req.patient_info is not None and not req.patient_info.gender and req.patient_gender:
+        patient_ctx = {"gender": req.patient_gender}
+    steps = compute_next_steps(req.biomarkers, patient_ctx)
+    return NextStepsResponse(
+        next_steps=steps,
+        emergency_safety_text=get_emergency_safety_text(),
     )
 
 

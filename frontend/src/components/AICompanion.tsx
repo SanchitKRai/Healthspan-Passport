@@ -14,6 +14,7 @@ interface AICompanionProps {
   biomarkers?: BiomarkerItem[];
   allowCloudLlm?: boolean;
   onEnableCloudLlm?: () => void;
+  onCloudCall?: () => void;
 }
 
 const welcomeMessage =
@@ -24,6 +25,7 @@ export const AICompanion: React.FC<AICompanionProps> = ({
   biomarkers = [],
   allowCloudLlm = false,
   onEnableCloudLlm,
+  onCloudCall,
 }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<ChatTurn[]>([
@@ -76,6 +78,7 @@ export const AICompanion: React.FC<AICompanionProps> = ({
         throw new Error("The assistant returned an empty answer. Please try again.");
       }
 
+      onCloudCall?.();
       setMessages((current) => [
         ...current,
         { role: "user", content: message },

@@ -117,6 +117,20 @@ export interface AnalysisRequest {
   biomarkers: BiomarkerItem[];
 }
 
+export interface NextStepItem {
+  rule_id: string;
+  tier: "Routine follow-up" | "Discuss with a doctor soon" | "Seek prompt medical advice";
+  title: string;
+  biomarkers: string[];
+  observed_value: string;
+  why: string;
+  specialist_type: string;
+  questions_for_doctor: string[];
+  retest_window: string;
+  source_name: string;
+  source_url: string;
+}
+
 export interface AnalysisResponse {
   chronological_age: number;
   patient_gender?: string | null;
@@ -124,4 +138,6 @@ export interface AnalysisResponse {
   risk_flags: RiskFlagItem[];
   normalized_biomarkers: BiomarkerItem[];
   population_caveat: string;
+  next_steps?: NextStepItem[];
+  emergency_safety_text?: string;
 }
