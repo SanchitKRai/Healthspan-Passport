@@ -60,14 +60,14 @@ _ADDRESS_CUE_WORDS = (
 # Lines matching clear non-result metadata should never be pulled into context expansion.
 _NON_RESULT_CONTEXT_LINE = re.compile(
     r"(?i)(?:"
-    r"\b(?:patient\s*name|pt\.?\s*name|patient\s*id|pt\.?\s*id|patient\b|uhid|mrn|"
+    r"\b(?:patient(?:'?s)?\s*name|pt\.?\s*name|patient\s*id|pt\.?\s*id|patient\b|uhid|mrn|"
     r"accession|barcode|bar\s*code|specimen|sample\s*id|order\s*id|"
     r"dob|date\s+of\s+birth|birth\s*date|report\s*date|collected|"
-    r"age(?:\s*/\s*(?:sex|gender))?\s*(?:[:|/]|\d)|sex\s*[:|/]|gender\s*[:|/]|"
+    r"age(?:\s*/\s*(?:sex|gender))?\s*(?:[:|/\-]|\d)|sex\s*[:|/\-]|gender\s*[:|/\-]|"
     r"address|residence|pincode|pin\s*code|phone|mobile|tel|helpline|fax|email|"
     r"ref(?:erred)?\s*by|pathologist|verified\s*by|signed\s*by|signature|"
     r"lab\s*director|consultant)\b|"
-    r"^\s*(?:mr|mrs|ms|miss|smt|shri|dr)\.?\s+[A-Za-z]|"
+    r"^\s*(?:mr|mrs|ms|miss|smt|shri|dr)\.?\s*[A-Za-z]|"
     r"\b(?:s/o|d/o|w/o|c/o)\b|"
     r"@|"
     rf"(?:\b(?:{_ADDRESS_CUE_WORDS})\b[^\r\n]*\b[1-8]\d{{5}}\b|\bpin(?:\s*code)?\s*[:#-]?\s*[1-8]\d{{5}}\b)"
