@@ -197,7 +197,13 @@ def _extract_local_patient_info(raw_text: str) -> PatientInfo:
             raw_text,
             re.IGNORECASE,
         )
-    age_match = re.search(r"(?:age(?:\s*/\s*(?:sex|gender))?|yrs?|years?)\s*[:|]?\s*([0-9]{1,3})", raw_text, re.IGNORECASE)
+    # Whole-word "age" only: a bare "age" also matches inside "PAGE 1" page markers and yields age=1.
+    age_match = re.search(r"\bage\b(?:\s*/\s*(?:sex|gender))?\s*[:|\-]?\s*([0-9]{1,3})\b", raw_text, re.IGNORECASE)
+    if not age_match:
+        age_match = re.search(r"\b([0-9]{1,3})\s*(?:yrs?|years?)\b", raw_text, re.IGNORECASE)
+    parsed_age = float(age_match.group(1)) if age_match else None
+    if parsed_age is not None and not (0 < parsed_age < 130):
+        parsed_age = None
     gender_match = re.search(r"\b(male|female|other)\b", raw_text, re.IGNORECASE)
     date_match = re.search(
         r"(?:report\s*date|collected(?:\s+on)?|date)\s*[:|]?\s*([0-9]{1,4}[-/.][0-9]{1,2}[-/.][0-9]{2,4}|[0-9]{1,2}-[A-Za-z]{3}-[0-9]{2,4})",
@@ -208,7 +214,7 @@ def _extract_local_patient_info(raw_text: str) -> PatientInfo:
 
     return PatientInfo(
         name=name_match.group(1).strip() if name_match else None,
-        age=float(age_match.group(1)) if age_match else None,
+        age=parsed_age,
         gender=gender_match.group(1).lower() if gender_match else None,
         report_date=date_match.group(1) if date_match else None,
         lab_name=lab_match.group(0).title() if lab_match else None,
