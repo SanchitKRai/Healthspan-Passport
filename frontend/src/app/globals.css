@@ -2,10 +2,92 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --surface: #f4f7f6;
+  --ink: #17302d;
+  --muted: #71827f;
+  --line: #e4ece9;
+  --brand: #167c70;
+  --sidebar: #153a36;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  color: #111827;
-  background-color: #ffffff;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, Cantarell, "Open Sans", "Helvetica Neue", sans-serif;
+  color: var(--ink);
+  background-color: var(--surface);
   margin: 0;
   padding: 0;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: #bfe3d9;
+  color: #153a36;
+}
+
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+@layer components {
+  /* Page heading pieces (Figma: breadcrumb / title / subtitle) */
+  .hs-breadcrumb {
+    @apply text-[10px] font-semibold uppercase tracking-wider text-slate-500;
+  }
+  .hs-title {
+    @apply text-[27px] font-bold leading-tight tracking-tight text-slate-900;
+  }
+  .hs-subtitle {
+    @apply text-[13px] text-slate-500;
+  }
+
+  /* Cards: white, 1px mint hairline, 17px radius */
+  .hs-card {
+    @apply rounded-xl border border-slate-200 bg-white shadow-sm;
+  }
+
+  /* Status chips: rounded pill, 11px semibold */
+  .hs-chip {
+    @apply inline-flex items-center rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase leading-none tracking-wide;
+  }
+  .hs-chip-good {
+    @apply bg-teal-100 text-teal-600;
+  }
+  .hs-chip-info {
+    @apply bg-indigo-50 text-indigo-600;
+  }
+  .hs-chip-warn {
+    @apply bg-amber-50 text-amber-600;
+  }
+
+  /* Buttons */
+  .hs-btn {
+    @apply inline-flex items-center justify-center rounded-[10px] px-4 py-2.5 text-[13px] font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .hs-btn-primary {
+    @apply hs-btn bg-teal-600 text-white hover:bg-teal-700;
+  }
+  .hs-btn-soft {
+    @apply hs-btn bg-teal-100 text-teal-600 hover:bg-teal-200;
+  }
+}
+
+/* Native range inputs (What-if lab sliders) styled like the Figma sliders */
+input[type="range"] {
+  accent-color: var(--brand);
+}
+
+/* Slim scrollbars inside the app shell */
+.hs-scroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.hs-scroll::-webkit-scrollbar-thumb {
+  background: #cfdcd8;
+  border-radius: 8px;
 }

@@ -107,7 +107,7 @@ export default function TrendsView({ currentAnalysis }: TrendsViewProps) {
   );
 
   return (
-    <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm my-6">
+    <div className="hs-card p-6">
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 border-b border-slate-100 pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-2">
@@ -169,17 +169,17 @@ export default function TrendsView({ currentAnalysis }: TrendsViewProps) {
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="date" stroke="#64748b" fontSize={12} />
-                  <YAxis domain={["dataMin - 3", "dataMax + 3"]} stroke="#64748b" fontSize={12} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e4ece9" />
+                  <XAxis dataKey="date" stroke="#71827f" fontSize={12} />
+                  <YAxis domain={["dataMin - 3", "dataMax + 3"]} stroke="#71827f" fontSize={12} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: "#ffffff", borderColor: "#cbd5e1", borderRadius: "6px" }}
+                    contentStyle={{ backgroundColor: "#ffffff", borderColor: "#cfdcd8", borderRadius: "6px" }}
                   />
                   <Legend wrapperStyle={{ paddingTop: "10px", fontSize: "12px" }} />
                   <Line
                     type="monotone"
                     dataKey="Chronological Age"
-                    stroke="#94a3b8"
+                    stroke="#9bb0ab"
                     strokeDasharray="4 4"
                     strokeWidth={2}
                     dot={{ r: 4 }}
@@ -187,9 +187,9 @@ export default function TrendsView({ currentAnalysis }: TrendsViewProps) {
                   <Line
                     type="monotone"
                     dataKey="Biological Age (PhenoAge)"
-                    stroke="#2563eb"
+                    stroke="#167c70"
                     strokeWidth={3}
-                    dot={{ r: 6, fill: "#2563eb" }}
+                    dot={{ r: 6, fill: "#167c70" }}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -204,31 +204,31 @@ export default function TrendsView({ currentAnalysis }: TrendsViewProps) {
             <div className="h-64 w-full">
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart data={chartData} margin={{ top: 10, right: 30, left: 0, bottom: 0 }}>
-                  <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
-                  <XAxis dataKey="date" stroke="#64748b" fontSize={12} />
-                  <YAxis stroke="#64748b" fontSize={12} />
+                  <CartesianGrid strokeDasharray="3 3" stroke="#e4ece9" />
+                  <XAxis dataKey="date" stroke="#71827f" fontSize={12} />
+                  <YAxis stroke="#71827f" fontSize={12} />
                   <Tooltip
-                    contentStyle={{ backgroundColor: "#ffffff", borderColor: "#cbd5e1", borderRadius: "6px" }}
+                    contentStyle={{ backgroundColor: "#ffffff", borderColor: "#cfdcd8", borderRadius: "6px" }}
                   />
                   <Legend wrapperStyle={{ paddingTop: "10px", fontSize: "12px" }} />
                   <Line
                     type="monotone"
                     dataKey="Fasting Glucose (mg/dL)"
-                    stroke="#f59e0b"
+                    stroke="#c97639"
                     strokeWidth={2}
                     dot={{ r: 4 }}
                   />
                   <Line
                     type="monotone"
                     dataKey="Total Cholesterol (mg/dL)"
-                    stroke="#8b5cf6"
+                    stroke="#386f9e"
                     strokeWidth={2}
                     dot={{ r: 4 }}
                   />
                   <Line
                     type="monotone"
                     dataKey="hs-CRP (mg/L)"
-                    stroke="#ef4444"
+                    stroke="#c0504d"
                     strokeWidth={2}
                     dot={{ r: 4 }}
                   />

@@ -202,13 +202,15 @@ def _extract_local_patient_info(raw_text: str) -> PatientInfo:
             re.IGNORECASE,
         )
     age_match = re.search(
-        r"(?:age(?:\s*/\s*(?:sex|gender))?)\s*[:|\-]?\s*\|?\s*([0-9]{1,3})\b|"
+        r"\bage(?:\s*/\s*(?:sex|gender))?\s*[:|\-]?\s*\|?\s*([0-9]{1,3})\b|"
         r"\b([0-9]{1,3})\s*(?:yrs?|years?|y\s*/\s*[mf])\b",
         raw_text,
         re.IGNORECASE,
     )
     age_str = (age_match.group(1) or age_match.group(2)) if age_match else None
-
+    parsed_age = float(age_str) if age_str else None
+    if parsed_age is not None and not (0 < parsed_age < 130):
+        parsed_age = None
     gender_match = re.search(r"\b(male|female|other)\b", raw_text, re.IGNORECASE)
     gender_val: Optional[str] = gender_match.group(1).lower() if gender_match else None
     if gender_val is None:
@@ -238,7 +240,7 @@ def _extract_local_patient_info(raw_text: str) -> PatientInfo:
 
     return PatientInfo(
         name=parsed_name,
-        age=float(age_str) if age_str else None,
+        age=parsed_age,
         gender=gender_val,
         report_date=date_match.group(1) if date_match else None,
         lab_name=lab_match.group(0).title() if lab_match else None,

@@ -11,9 +11,9 @@ export const RiskFlagsSection: React.FC<RiskFlagsSectionProps> = ({ riskFlags })
   }
 
   return (
-    <div className="border rounded p-6 bg-white mb-6">
+    <div className="hs-card p-6">
       <div className="mb-4">
-        <h2 className="text-xl font-bold">Preventive Health Risk Flags</h2>
+        <h2 className="text-[20px] font-bold text-slate-900">What deserves a closer look</h2>
         <p className="text-xs text-gray-500">
           Multi-organ risk assessment across routine biomarkers. All insights are educational and preventive.
         </p>
@@ -27,7 +27,7 @@ export const RiskFlagsSection: React.FC<RiskFlagsSectionProps> = ({ riskFlags })
           return (
             <div
               key={idx}
-              className={`border p-4 rounded text-sm ${
+              className={`border p-4 rounded-xl text-sm ${
                 isElevated
                   ? "bg-red-50/50 border-red-200"
                   : isBorderline
@@ -38,12 +38,12 @@ export const RiskFlagsSection: React.FC<RiskFlagsSectionProps> = ({ riskFlags })
               <div className="flex justify-between items-start mb-2">
                 <h3 className="font-semibold text-gray-900">{flag.title}</h3>
                 <span
-                  className={`px-2 py-0.5 rounded text-xs font-semibold uppercase ${
+                  className={`px-2.5 py-1 rounded-full text-[11px] font-semibold uppercase tracking-wide leading-none ${
                     isElevated
-                      ? "bg-red-100 text-red-800"
+                      ? "bg-rose-100 text-rose-800"
                       : isBorderline
-                      ? "bg-amber-100 text-amber-800"
-                      : "bg-green-100 text-green-800"
+                      ? "bg-amber-50 text-amber-600"
+                      : "bg-teal-100 text-teal-600"
                   }`}
                 >
                   {flag.status}

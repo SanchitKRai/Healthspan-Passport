@@ -123,7 +123,7 @@ export default function ClinicianHandoff({
   };
 
   return (
-    <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm my-6">
+    <div className="hs-card p-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
           <div className="flex items-center gap-2">

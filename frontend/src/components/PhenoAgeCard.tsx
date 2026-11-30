@@ -19,46 +19,47 @@ export const PhenoAgeCard: React.FC<PhenoAgeCardProps> = ({
   const isOlder = age_acceleration !== null && age_acceleration > 0;
 
   return (
-    <div className="border rounded p-6 bg-white mb-6">
-      <h2 className="text-xl font-bold mb-4">Biological Age (PhenoAge)</h2>
+    <div className="hs-card p-6">
+      <div className="hs-breadcrumb mb-1">PhenoAge estimate</div>
+      <h2 className="text-[17px] font-bold text-slate-900 mb-5">Biological Age (PhenoAge)</h2>
 
       {is_valid && phenoage !== null ? (
         <div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
             {/* Biological Age */}
-            <div className="border p-4 rounded bg-gray-50 text-center">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
               <span className="text-xs uppercase tracking-wide text-gray-500 font-semibold block">
                 Biological Age
               </span>
-              <span className="text-4xl font-extrabold text-blue-600 my-1 block">
-                {phenoage} <span className="text-base font-normal text-gray-600">yrs</span>
+              <span className="text-[44px] leading-none font-bold tracking-tight text-slate-900 my-2 block">
+                {phenoage} <span className="text-[15px] font-medium text-slate-500">yrs</span>
               </span>
               <span className="text-xs text-gray-500">Phenotypic mortality model</span>
             </div>
 
             {/* Chronological Age */}
-            <div className="border p-4 rounded bg-gray-50 text-center">
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-5">
               <span className="text-xs uppercase tracking-wide text-gray-500 font-semibold block">
                 Chronological Age
               </span>
-              <span className="text-4xl font-extrabold text-gray-800 my-1 block">
-                {chronologicalAge} <span className="text-base font-normal text-gray-600">yrs</span>
+              <span className="text-[44px] leading-none font-bold tracking-tight text-slate-900 my-2 block">
+                {chronologicalAge} <span className="text-[15px] font-medium text-slate-500">yrs</span>
               </span>
               <span className="text-xs text-gray-500">From birth date</span>
             </div>
 
             {/* Age Acceleration Delta */}
             <div
-              className={`border p-4 rounded text-center ${
-                isYounger ? "bg-green-50 border-green-200" : isOlder ? "bg-red-50 border-red-200" : "bg-gray-50"
+              className={`rounded-xl border p-5 ${
+                isYounger ? "bg-teal-100 border-teal-200" : isOlder ? "bg-amber-50 border-amber-200" : "bg-slate-50 border-slate-200"
               }`}
             >
               <span className="text-xs uppercase tracking-wide text-gray-600 font-semibold block">
                 Age Acceleration Delta
               </span>
               <span
-                className={`text-4xl font-extrabold my-1 block ${
-                  isYounger ? "text-green-700" : isOlder ? "text-red-700" : "text-gray-800"
+                className={`text-[44px] leading-none font-bold tracking-tight my-2 block ${
+                  isYounger ? "text-teal-600" : isOlder ? "text-amber-600" : "text-slate-900"
                 }`}
               >
                 {age_acceleration !== null && age_acceleration > 0 ? `+${age_acceleration}` : age_acceleration}{" "}

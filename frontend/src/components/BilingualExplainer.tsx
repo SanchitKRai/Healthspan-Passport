@@ -80,7 +80,7 @@ export default function BilingualExplainer({
 
   if (!explanation) {
     return (
-      <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm my-6 text-center">
+      <div className="hs-card p-6 text-center">
         <h3 className="text-lg font-bold text-slate-900 mb-2">
           Plain-Language Bilingual Explainer & Physician Handoff
         </h3>
@@ -106,7 +106,7 @@ export default function BilingualExplainer({
   const disclaimer = isHindi ? explanation.disclaimer_hi : explanation.disclaimer_en;
 
   return (
-    <div className="bg-white border border-slate-200 rounded-lg p-6 shadow-sm my-6">
+    <div className="hs-card p-6">
       {/* Header with Language Selector & Voice Toggle */}
       <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6 border-b border-slate-100 pb-4">
         <div>

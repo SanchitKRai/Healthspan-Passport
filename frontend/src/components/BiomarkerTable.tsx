@@ -8,7 +8,7 @@ interface BiomarkerTableProps {
 export const BiomarkerTable: React.FC<BiomarkerTableProps> = ({ biomarkers }) => {
   if (biomarkers.length === 0) {
     return (
-      <div className="border p-6 text-center text-gray-500 rounded">
+      <div className="hs-card p-6 text-center text-slate-500">
         No biomarkers detected in report.
       </div>
     );

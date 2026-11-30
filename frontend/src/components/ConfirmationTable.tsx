@@ -233,7 +233,7 @@ export const ConfirmationTable: React.FC<ConfirmationTableProps> = ({
   const reviewCount = biomarkers.filter((b) => b.needs_review || b.confidence < 0.8).length;
 
   return (
-    <div className="border p-6 rounded bg-white mb-8">
+    <div className="hs-card p-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4 pb-3 border-b">
         <div>
           <h2 className="text-lg font-bold">Review &amp; Confirm Biomarkers</h2>
@@ -407,7 +407,7 @@ export const ConfirmationTable: React.FC<ConfirmationTableProps> = ({
       </div>
 
       {/* Integrated Manual-Entry Bar for PhenoAge & Common Panel */}
-      <div className="border rounded p-4 bg-slate-50 space-y-3">
+      <div className="rounded-lg border border-slate-200 p-4 bg-slate-50 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wide">
