@@ -61,9 +61,24 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Directory for sample reports (relative to repo root)
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent
-SAMPLE_REPORTS_DIR = REPO_ROOT / "data" / "sample_reports"
+# Directory for sample reports. Hosts such as Render deploy only the backend/ folder, so a copy
+# of the samples ships inside backend/ and is preferred; the repo-level data/ copy is the fallback
+# for local development. SAMPLE_REPORTS_DIR (env) overrides both.
+BACKEND_ROOT = Path(__file__).resolve().parent.parent
+REPO_ROOT = BACKEND_ROOT.parent
+
+
+def _resolve_sample_reports_dir() -> Path:
+    override = os.getenv("SAMPLE_REPORTS_DIR", "").strip()
+    candidates = [Path(override)] if override else []
+    candidates += [BACKEND_ROOT / "sample_reports", REPO_ROOT / "data" / "sample_reports"]
+    for candidate in candidates:
+        if candidate.is_dir() and any(candidate.iterdir()):
+            return candidate
+    return candidates[0]
+
+
+SAMPLE_REPORTS_DIR = _resolve_sample_reports_dir()
 
 
 @app.get("/api/health")
