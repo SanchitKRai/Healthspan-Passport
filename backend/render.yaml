@@ -7,6 +7,10 @@ services:
     envVars:
       - key: PYTHON_VERSION
         value: 3.11.9
+      - key: OMP_NUM_THREADS
+        value: "1"
+      - key: OMP_WAIT_POLICY
+        value: PASSIVE
       - key: OPENROUTER_API_KEY
         sync: false
       - key: CORS_ORIGINS

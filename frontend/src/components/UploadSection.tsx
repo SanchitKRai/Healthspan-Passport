@@ -39,6 +39,18 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
   const [backendUnreachable, setBackendUnreachable] = useState<boolean>(Boolean(API_CONFIG_ERROR));
   const [pendingPreview, setPendingPreview] = useState<OutboundPreview | null>(null);
   const [lastAction, setLastAction] = useState<(() => void) | null>(null);
+  const [elapsedSec, setElapsedSec] = useState<number>(0);
+
+  useEffect(() => {
+    if (!loading) {
+      setElapsedSec(0);
+      return;
+    }
+    const id = window.setInterval(() => {
+      setElapsedSec((s) => s + 1);
+    }, 1000);
+    return () => window.clearInterval(id);
+  }, [loading]);
 
   const loadSampleReports = useCallback(() => {
     if (API_CONFIG_ERROR || !API_BASE_URL) {
@@ -417,11 +429,12 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
             {allowCloudLlm
               ? "Preparing Preview / Extracting Biomarkers (Redacted Cloud LLM)..."
               : "Extracting Biomarkers Locally (Offline OCR + Regex Rules)..."}
+            {elapsedSec > 0 ? ` (${elapsedSec}s)` : ""}
           </div>
           <div className="text-xs text-slate-500 mt-1">
             {allowCloudLlm
-              ? "Minimizing lines and stripping PII locally before any OpenRouter call."
-              : "Running local text extraction and physiological range checks (no data sent to cloud LLMs)."}
+              ? "Minimizing lines and stripping PII locally before any OpenRouter call. Photo OCR on our free server can take over 1 minute — please keep this tab open."
+              : "Running local text extraction and physiological range checks (no data sent to cloud LLMs). Note: photo OCR can take over 1 minute on our free-tier server (digital PDFs finish in a few seconds) — please keep this tab open."}
           </div>
         </div>
       )}
@@ -430,7 +443,9 @@ export const UploadSection: React.FC<UploadSectionProps> = ({
         {/* User File Upload */}
         <div className="border-b md:border-b-0 md:border-r border-slate-200 pb-6 md:pb-0 md:pr-6">
           <h3 className="font-semibold text-sm text-slate-800 mb-1">Option A: Upload Your PDF or Photo</h3>
-          <p className="text-xs text-slate-500 mb-3">Accepts digital laboratory PDFs and phone photos (JPEG/PNG).</p>
+          <p className="text-xs text-slate-500 mb-3">
+            Accepts digital PDFs (~2–5s) and phone photos (JPEG/PNG — photo OCR can take more than 1 minute on our free-tier server).
+          </p>
           <form onSubmit={requestFilePreviewThenExtract} className="space-y-3">
             <input
               type="file"

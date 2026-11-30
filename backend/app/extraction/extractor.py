@@ -21,10 +21,13 @@ def get_ocr_engine():
     global _ocr_engine
     if _ocr_engine is None:
         try:
+            import os
+            # Prevent ONNX Runtime thread spinlocks on shared low-CPU containers while keeping multi-core local defaults
+            os.environ.setdefault("OMP_WAIT_POLICY", "PASSIVE")
             from rapidocr_onnxruntime import RapidOCR
             # EXIF orientation is normalized by ImageOps.exif_transpose before OCR;
-            # skipping the text-direction classifier cuts OCR runtime ~3x without harming table rows.
-            _ocr_engine = RapidOCR(use_cls=False)
+            # disabling use_angle_cls avoids loading and running the cls ONNX model (~5-10% extra RAM/time).
+            _ocr_engine = RapidOCR(use_angle_cls=False)
         except Exception as e:
             logger.warning("Failed to initialize RapidOCR (%s)", type(e).__name__)
             _ocr_engine = False
