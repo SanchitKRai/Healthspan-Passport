@@ -130,12 +130,22 @@ class BiomarkerItem(BaseModel):
                 "cells/cumm", "/cumm", "cells/ul", "/ul"
             ) and check_val > 100:
                 check_val = check_val / 1000.0
-            elif self.standard_id == CanonicalBiomarker.ALBUMIN and unit_norm == "g/l":
+            elif self.standard_id in (CanonicalBiomarker.ALBUMIN, CanonicalBiomarker.HEMOGLOBIN) and unit_norm == "g/l":
                 check_val = check_val / 10.0
             elif self.standard_id == CanonicalBiomarker.CREATININE and unit_norm == "umol/l":
                 check_val = check_val / 88.4
+            elif self.standard_id == CanonicalBiomarker.BILIRUBIN_TOTAL and unit_norm == "umol/l":
+                check_val = check_val / 17.104
             elif self.standard_id == CanonicalBiomarker.GLUCOSE_FASTING and unit_norm == "mmol/l":
                 check_val = check_val * 18.0182
+            elif self.standard_id in (
+                CanonicalBiomarker.CHOLESTEROL_TOTAL,
+                CanonicalBiomarker.CHOLESTEROL_HDL,
+                CanonicalBiomarker.CHOLESTEROL_LDL,
+            ) and unit_norm == "mmol/l":
+                check_val = check_val * 38.67
+            elif self.standard_id == CanonicalBiomarker.TRIGLYCERIDES and unit_norm == "mmol/l":
+                check_val = check_val * 88.57
 
             if check_val < min_val or check_val > max_val:
                 self.needs_review = True
@@ -185,6 +195,31 @@ class RiskFlagItem(BaseModel):
     recommendation: str
 
 
+class NextStepItem(BaseModel):
+    rule_id: str
+    tier: str  # "Routine follow-up" | "Discuss with a doctor soon" | "Seek prompt medical advice"
+    title: str
+    biomarkers: List[str] = Field(default_factory=list)
+    observed_value: str
+    why: str
+    specialist_type: str
+    questions_for_doctor: List[str] = Field(default_factory=list)
+    retest_window: str
+    source_name: str
+    source_url: str
+
+
+class NextStepsRequest(BaseModel):
+    biomarkers: List[BiomarkerItem]
+    patient_info: Optional[PatientInfo] = None
+    patient_gender: Optional[str] = None
+
+
+class NextStepsResponse(BaseModel):
+    next_steps: List[NextStepItem] = Field(default_factory=list)
+    emergency_safety_text: str
+
+
 class AnalysisRequest(BaseModel):
     chronological_age: float = Field(..., gt=0, lt=130)
     patient_gender: Optional[str] = None
@@ -198,6 +233,8 @@ class AnalysisResponse(BaseModel):
     risk_flags: List[RiskFlagItem]
     normalized_biomarkers: List[BiomarkerItem]
     population_caveat: str
+    next_steps: List[NextStepItem] = Field(default_factory=list)
+    emergency_safety_text: str = ""
 
 
 class ExplanationRequest(BaseModel):
@@ -229,6 +266,7 @@ class ClinicalExportRequest(BaseModel):
     phenoage: Optional[PhenoAgeResult] = None
     biomarkers: List[BiomarkerItem] = Field(default_factory=list)
     risk_flags: List[RiskFlagItem] = Field(default_factory=list)
+    next_steps: List[NextStepItem] = Field(default_factory=list)
     questions_for_doctor: List[str] = Field(default_factory=list)
     population_caveat: Optional[str] = None
 

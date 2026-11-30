@@ -587,7 +587,38 @@ def generate_clinician_pdf(req: ClinicalExportRequest) -> bytes:
         ("VALIGN", (0, 0), (-1, -1), "TOP"),
     ]))
     story.append(risk_q_table)
-    story.append(Spacer(1, 4))
+    story.append(Spacer(1, 3))
+
+    # 6b. Deterministic Follow-Up & Next Steps (when present)
+    if req.next_steps:
+        ns_style = ParagraphStyle(
+            "NextStepsBullet",
+            parent=bullet_style,
+            fontSize=6.3,
+            leading=7.8,
+            textColor=colors.HexColor("#1e293b"),
+        )
+        ns_rows = [[
+            Paragraph("<b>Recommended Next Steps (Screening Navigation, Non-Diagnostic)</b>", sec_heading),
+        ]]
+        for step in req.next_steps[:4]:
+            line = (
+                f"• <b>[{step.tier}] {step.title}</b> ({step.observed_value}) — "
+                f"See: {step.specialist_type}. Retest: {step.retest_window}."
+            )
+            ns_rows.append([Paragraph(line, ns_style)])
+
+        ns_table = Table(ns_rows, colWidths=[545])
+        ns_table.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#eef2ff")),
+            ("BACKGROUND", (0, 1), (-1, -1), colors.HexColor("#ffffff")),
+            ("BORDER", (0, 0), (-1, -1), 0.5, colors.HexColor("#cbd5e1")),
+            ("TOPPADDING", (0, 0), (-1, -1), 2),
+            ("BOTTOMPADDING", (0, 0), (-1, -1), 2),
+            ("VALIGN", (0, 0), (-1, -1), "TOP"),
+        ]))
+        story.append(ns_table)
+        story.append(Spacer(1, 3))
 
     # 7. Single-line Medical Legal Footer
     footer_text = (

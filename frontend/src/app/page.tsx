@@ -14,6 +14,7 @@ import ClinicianHandoff from "../components/ClinicianHandoff";
 import AICompanion from "../components/AICompanion";
 import ConsentToggle from "../components/ConsentToggle";
 import { BackendStatusChip } from "../components/BackendStatusChip";
+import NextStepsPanel from "../components/NextStepsPanel";
 import { API_BASE_URL } from "../config/api";
 
 export default function Home() {
@@ -23,12 +24,30 @@ export default function Home() {
   const [explanation, setExplanation] = useState<ExplanationData | null>(null);
   const [isExplaining, setIsExplaining] = useState<boolean>(false);
   const [allowCloudLlm, setAllowCloudLlm] = useState<boolean>(false);
+  const [cloudCallCount, setCloudCallCount] = useState<number>(0);
+  const [sessionResetKey, setSessionResetKey] = useState<number>(0);
+  const [deviceDeletedNotice, setDeviceDeletedNotice] = useState<boolean>(false);
 
   const handleReset = () => {
     setExtractedData(null);
     setIsSyntheticSample(false);
     setAnalysisData(null);
     setExplanation(null);
+  };
+
+  const handleDeleteAllOnDevice = () => {
+    if (typeof window !== "undefined") {
+      window.localStorage.clear();
+    }
+    setExtractedData(null);
+    setIsSyntheticSample(false);
+    setAnalysisData(null);
+    setExplanation(null);
+    setAllowCloudLlm(false);
+    setCloudCallCount(0);
+    setSessionResetKey((k) => k + 1);
+    setDeviceDeletedNotice(true);
+    setTimeout(() => setDeviceDeletedNotice(false), 4000);
   };
 
   const fetchExplanation = async (analysis: AnalysisResponse) => {
@@ -97,19 +116,43 @@ export default function Home() {
   return (
     <div className="space-y-8">
       <AICompanion
+        key={`companion-${sessionResetKey}`}
         analysis={analysisData}
         biomarkers={analysisData?.normalized_biomarkers ?? []}
         allowCloudLlm={allowCloudLlm}
         onEnableCloudLlm={() => setAllowCloudLlm(true)}
+        onCloudCall={() => setCloudCallCount((c) => c + 1)}
       />
       <div className="flex justify-end">
         <BackendStatusChip />
       </div>
       <ConsentToggle allowCloudLlm={allowCloudLlm} onChange={setAllowCloudLlm} />
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 rounded-lg border border-slate-200 bg-slate-50 px-4 py-2.5 text-xs text-slate-700">
+        <span>
+          <strong>Session privacy ledger:</strong> Cloud AI calls this session: {cloudCallCount}; text sent: redacted result lines only
+        </span>
+        <button
+          type="button"
+          onClick={handleDeleteAllOnDevice}
+          className="self-start sm:self-auto px-3 py-1.5 rounded border border-rose-300 bg-white hover:bg-rose-50 text-rose-800 font-semibold transition-colors"
+        >
+          Delete everything on this device
+        </button>
+      </div>
+      {deviceDeletedNotice && (
+        <div
+          role="status"
+          className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-xs text-emerald-900 font-medium"
+        >
+          Local device storage (saved trend history) and active session state have been cleared.
+        </div>
+      )}
       {!extractedData && (
         <>
           <UploadSection
+            key={`upload-${sessionResetKey}`}
             allowCloudLlm={allowCloudLlm}
+            onCloudCall={() => setCloudCallCount((c) => c + 1)}
             onExtractionSuccess={(result, isDemo) => {
               setExtractedData(result);
               setIsSyntheticSample(Boolean(isDemo));
@@ -120,7 +163,7 @@ export default function Home() {
 
           {/* Longitudinal Trends Explorer (Available even before upload for immediate demonstration) */}
           <div className="pt-4 border-t border-slate-200">
-            <TrendsView />
+            <TrendsView key={`trends-empty-${sessionResetKey}`} />
           </div>
         </>
       )}
@@ -151,6 +194,13 @@ export default function Home() {
           {/* Analysis Dashboard (renders after user confirmation) */}
           {analysisData && (
             <div className="my-8 space-y-6">
+              {/* Task 6: Deterministic Next Steps Panel (right after PatientSummary) */}
+              <NextStepsPanel
+                analysis={analysisData}
+                patientInfo={extractedData.patient_info}
+                explanation={explanation}
+              />
+
               {/* Biological Age vs Chronological Age Card */}
               <PhenoAgeCard
                 phenoageResult={analysisData.phenoage}

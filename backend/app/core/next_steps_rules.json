@@ -1,0 +1,743 @@
+{
+  "version": "1.0.0",
+  "framing": "Screening and navigation support only; not a medical diagnosis or treatment plan.",
+  "emergency_safety_text": "Seek emergency medical care immediately (call local emergency services or go to the nearest emergency department) if you experience chest pain or pressure, severe shortness of breath, sudden confusion or difficulty speaking, fainting, persistent vomiting, or active heavy bleeding.",
+  "rules": [
+    {
+      "id": "glucose_severe_hyperglycemia",
+      "biomarkers": ["glucose_fasting"],
+      "condition": {
+        "unit": "mg/dL",
+        "min": 250.0,
+        "min_inclusive": false
+      },
+      "tier": "Seek prompt medical advice",
+      "title": "Markedly elevated blood glucose reading",
+      "why_template": "Your confirmed fasting glucose is {value} {unit}, which is above 250 mg/dL. Readings above this level warrant prompt medical evaluation to rule out acute hyperglycemic instability, especially if accompanied by excessive thirst, frequent urination, nausea, or fatigue.",
+      "specialist_type": "Physician / Urgent Care or Endocrinologist",
+      "questions_for_doctor": [
+        "Should this elevated glucose ({value} {unit}) be evaluated urgently alongside ketones or electrolytes?",
+        "Could recent illness, steroids, or missed medications be contributing to this reading?",
+        "Should I get a confirmatory fasting plasma glucose and HbA1c right away?"
+      ],
+      "retest_window_months": 1,
+      "retest_window": "Prompt clinical confirmation within days (commonly rechecked in about 1-3 months once stable; ask your doctor)",
+      "source_name": "ADA/EASD Hyperglycemic Crises in Adults With Diabetes: Consensus Report (2024)",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11272983/"
+    },
+    {
+      "id": "glucose_diabetes_range",
+      "biomarkers": ["glucose_fasting"],
+      "condition": {
+        "unit": "mg/dL",
+        "min": 126.0,
+        "min_inclusive": true,
+        "max": 250.0,
+        "max_inclusive": true
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "Fasting glucose at or above 126 mg/dL screening threshold",
+      "why_template": "Your confirmed fasting glucose is {value} {unit}, which meets or exceeds the ADA 126 mg/dL threshold for diabetes-range fasting glucose. A repeat confirmatory lab test is typically recommended when only one test result is in this range.",
+      "specialist_type": "Primary Care Physician or Endocrinologist",
+      "questions_for_doctor": [
+        "Should we repeat fasting plasma glucose or test HbA1c to confirm this finding?",
+        "Was my fasting window (at least 8 hours without calories) adequate before this blood draw?",
+        "What nutrition, physical activity, or follow-up testing steps do you advise next?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Confirmatory recheck promptly, then commonly rechecked in about 3 months; ask your doctor",
+      "source_name": "ADA Standards of Care in Diabetes (2025) - Diagnosis and Classification",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11635041/"
+    },
+    {
+      "id": "glucose_prediabetes_range",
+      "biomarkers": ["glucose_fasting"],
+      "condition": {
+        "unit": "mg/dL",
+        "min": 100.0,
+        "min_inclusive": true,
+        "max": 126.0,
+        "max_inclusive": false
+      },
+      "tier": "Routine follow-up",
+      "title": "Fasting glucose in the 100-125 mg/dL impaired fasting range",
+      "why_template": "Your confirmed fasting glucose is {value} {unit}, which falls in the 100-125 mg/dL range identified by the ADA as impaired fasting glucose (prediabetes screening range).",
+      "specialist_type": "Primary Care / Preventive Medicine Physician",
+      "questions_for_doctor": [
+        "Should we also check HbA1c to get a 3-month average view of blood sugar?",
+        "What dietary fiber, post-meal walking, or weight-management targets fit my profile?",
+        "When should we next repeat a fasting glucose or HbA1c test?"
+      ],
+      "retest_window_months": 6,
+      "retest_window": "Commonly rechecked in about 6 months; ask your doctor",
+      "source_name": "ADA Standards of Care in Diabetes (2025) - Diagnosis and Classification",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11635041/"
+    },
+    {
+      "id": "hba1c_diabetes_range",
+      "biomarkers": ["hba1c"],
+      "condition": {
+        "unit": "%",
+        "min": 6.5,
+        "min_inclusive": true
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "HbA1c at or above 6.5% screening threshold",
+      "why_template": "Your confirmed HbA1c is {value} {unit}, which is at or above the 6.5% ADA criterion for diabetes-range glycated hemoglobin. Guidelines advise confirming discordant or single-test elevations with a physician.",
+      "specialist_type": "Primary Care Physician or Endocrinologist",
+      "questions_for_doctor": [
+        "Does this HbA1c ({value}%) need confirmatory testing alongside a fasting glucose?",
+        "Could red-blood-cell factors (such as anaemia or hemoglobin variants) affect HbA1c accuracy in my case?",
+        "What structured monitoring and lifestyle or medical plan do you recommend?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 3 months; ask your doctor",
+      "source_name": "ADA Standards of Care in Diabetes (2025) - Diagnosis and Classification",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11635041/"
+    },
+    {
+      "id": "hba1c_prediabetes_range",
+      "biomarkers": ["hba1c"],
+      "condition": {
+        "unit": "%",
+        "min": 5.7,
+        "min_inclusive": true,
+        "max": 6.5,
+        "max_inclusive": false
+      },
+      "tier": "Routine follow-up",
+      "title": "HbA1c in the 5.7-6.4% prediabetes screening range",
+      "why_template": "Your confirmed HbA1c is {value} {unit}, which sits within the ADA 5.7-6.4% prediabetes range reflecting slightly elevated 3-month average blood sugar.",
+      "specialist_type": "Primary Care / Preventive Medicine Physician",
+      "questions_for_doctor": [
+        "Given my HbA1c of {value}%, what nutrition or resistance/aerobic exercise goals do you recommend?",
+        "Are there related metabolic markers (such as fasting insulin or triglycerides) we should review together?",
+        "Should I recheck HbA1c in 6 or 12 months?"
+      ],
+      "retest_window_months": 6,
+      "retest_window": "Commonly rechecked in about 6 months; ask your doctor",
+      "source_name": "ADA Standards of Care in Diabetes (2025) - Diagnosis and Classification",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11635041/"
+    },
+    {
+      "id": "triglycerides_severe_pancreatitis_risk",
+      "biomarkers": ["triglycerides"],
+      "condition": {
+        "unit": "mg/dL",
+        "min": 500.0,
+        "min_inclusive": true
+      },
+      "tier": "Seek prompt medical advice",
+      "title": "Severe hypertriglyceridemia (>= 500 mg/dL)",
+      "why_template": "Your confirmed triglycerides are {value} {unit}. At 500 mg/dL or higher, AHA/ACC cholesterol guidelines prioritize prompt clinical review to reduce acute pancreatitis risk and check for secondary causes.",
+      "specialist_type": "Physician / Lipid Specialist or Cardiologist",
+      "questions_for_doctor": [
+        "Because my triglycerides are {value} {unit}, how quickly should I follow up to reduce pancreatitis risk?",
+        "Should we check secondary triggers such as blood sugar, thyroid function, medications, or alcohol intake?",
+        "Do I need a very-low-fat dietary plan alongside triglyceride-lowering medication?"
+      ],
+      "retest_window_months": 1,
+      "retest_window": "Commonly rechecked in about 1-3 months after intervention; ask your doctor",
+      "source_name": "2018 AHA/ACC Guideline on the Management of Blood Cholesterol",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7403606/"
+    },
+    {
+      "id": "triglycerides_high",
+      "biomarkers": ["triglycerides"],
+      "condition": {
+        "unit": "mg/dL",
+        "min": 200.0,
+        "min_inclusive": true,
+        "max": 500.0,
+        "max_inclusive": false
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "High fasting triglycerides (200-499 mg/dL)",
+      "why_template": "Your confirmed triglycerides are {value} {unit}, which falls in the 200-499 mg/dL high range recognized by NHLBI ATP III and AHA/ACC guidelines as a contributor to cardiovascular risk.",
+      "specialist_type": "Primary Care Physician or Preventive Cardiologist",
+      "questions_for_doctor": [
+        "Was this sample truly fasting, and could refined carbohydrates, sugars, or alcohol be elevating it?",
+        "Should we evaluate non-HDL cholesterol or ApoB alongside these triglycerides?",
+        "What lifestyle steps or follow-up timeline do you suggest before considering medication?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 3 months; ask your doctor",
+      "source_name": "NHLBI High Blood Triglycerides / NCEP ATP III",
+      "source_url": "https://www.nhlbi.nih.gov/health/high-blood-triglycerides"
+    },
+    {
+      "id": "triglycerides_borderline_high",
+      "biomarkers": ["triglycerides"],
+      "condition": {
+        "unit": "mg/dL",
+        "min": 150.0,
+        "min_inclusive": true,
+        "max": 200.0,
+        "max_inclusive": false
+      },
+      "tier": "Routine follow-up",
+      "title": "Borderline high triglycerides (150-199 mg/dL)",
+      "why_template": "Your confirmed triglycerides are {value} {unit}, which falls in the NHLBI borderline-high range (150-199 mg/dL).",
+      "specialist_type": "Primary Care Physician",
+      "questions_for_doctor": [
+        "How do these triglycerides ({value} {unit}) fit with my HDL cholesterol and fasting glucose?",
+        "Which dietary carbohydrate adjustments or omega-3 rich foods would help lower this level?",
+        "When should we repeat a fasting lipid panel?"
+      ],
+      "retest_window_months": 6,
+      "retest_window": "Commonly rechecked in about 6 months; ask your doctor",
+      "source_name": "NHLBI High Blood Triglycerides / NCEP ATP III",
+      "source_url": "https://www.nhlbi.nih.gov/health/high-blood-triglycerides"
+    },
+    {
+      "id": "ldl_very_high",
+      "biomarkers": ["cholesterol_ldl"],
+      "condition": {
+        "unit": "mg/dL",
+        "min": 190.0,
+        "min_inclusive": true
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "Very high LDL cholesterol (>= 190 mg/dL)",
+      "why_template": "Your confirmed LDL cholesterol is {value} {unit}. AHA/ACC guidelines categorize LDL >= 190 mg/dL as severe hypercholesterolemia warranting clinician evaluation for lipid-lowering therapy and possible familial hypercholesterolemia.",
+      "specialist_type": "Preventive Cardiologist or Lipid Specialist",
+      "questions_for_doctor": [
+        "With LDL at {value} {unit}, should we evaluate for familial hypercholesterolemia or secondary causes (such as thyroid function)?",
+        "What intensity of lipid-lowering therapy and dietary changes do guidelines recommend for my age?",
+        "Should my first-degree relatives also check their lipid panels?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 3 months; ask your doctor",
+      "source_name": "2018 AHA/ACC Guideline on the Management of Blood Cholesterol",
+      "source_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7403606/"
+    },
+    {
+      "id": "ldl_high",
+      "biomarkers": ["cholesterol_ldl"],
+      "condition": {
+        "unit": "mg/dL",
+        "min": 160.0,
+        "min_inclusive": true,
+        "max": 190.0,
+        "max_inclusive": false
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "High LDL cholesterol (160-189 mg/dL)",
+      "why_template": "Your confirmed LDL cholesterol is {value} {unit}, which falls in the 160-189 mg/dL high category in NCEP ATP III / NHLBI cholesterol classifications.",
+      "specialist_type": "Primary Care Physician or Cardiologist",
+      "questions_for_doctor": [
+        "How does my overall 10-year cardiovascular risk look when combining this LDL ({value} {unit}) with blood pressure and blood sugar?",
+        "Should we check ApoB or Lipoprotein(a) to better understand inherited lipid risk?",
+        "Would saturated-fat reduction and soluble fiber alone suffice before considering medication?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 3-6 months; ask your doctor",
+      "source_name": "NHLBI Blood Cholesterol / NCEP ATP III",
+      "source_url": "https://www.nhlbi.nih.gov/health/blood-cholesterol"
+    },
+    {
+      "id": "ldl_borderline_high",
+      "biomarkers": ["cholesterol_ldl"],
+      "condition": {
+        "unit": "mg/dL",
+        "min": 130.0,
+        "min_inclusive": true,
+        "max": 160.0,
+        "max_inclusive": false
+      },
+      "tier": "Routine follow-up",
+      "title": "Borderline high LDL cholesterol (130-159 mg/dL)",
+      "why_template": "Your confirmed LDL cholesterol is {value} {unit}, which lies in the NHLBI borderline-high range (130-159 mg/dL).",
+      "specialist_type": "Primary Care Physician",
+      "questions_for_doctor": [
+        "Considering my age and other risk factors, what LDL target makes sense for me?",
+        "What practical swaps to dietary fats and soluble fiber do you advise?",
+        "When should we recheck my lipid panel?"
+      ],
+      "retest_window_months": 6,
+      "retest_window": "Commonly rechecked in about 6 months; ask your doctor",
+      "source_name": "NHLBI Blood Cholesterol / NCEP ATP III",
+      "source_url": "https://www.nhlbi.nih.gov/health/blood-cholesterol"
+    },
+    {
+      "id": "total_cholesterol_high",
+      "biomarkers": ["cholesterol_total"],
+      "condition": {
+        "unit": "mg/dL",
+        "min": 240.0,
+        "min_inclusive": true
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "High total cholesterol (>= 240 mg/dL)",
+      "why_template": "Your confirmed total cholesterol is {value} {unit}, which reaches the >= 240 mg/dL high threshold defined by NHLBI ATP III guidelines.",
+      "specialist_type": "Primary Care Physician or Cardiologist",
+      "questions_for_doctor": [
+        "Is this total cholesterol driven mainly by LDL or by protective HDL?",
+        "Should we obtain a full lipid fraction breakdown (LDL, HDL, triglycerides, non-HDL)?",
+        "What nutrition, exercise, or medical options should we review?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 3-6 months; ask your doctor",
+      "source_name": "NHLBI Blood Cholesterol / NCEP ATP III",
+      "source_url": "https://www.nhlbi.nih.gov/health/blood-cholesterol"
+    },
+    {
+      "id": "total_cholesterol_borderline",
+      "biomarkers": ["cholesterol_total"],
+      "condition": {
+        "unit": "mg/dL",
+        "min": 200.0,
+        "min_inclusive": true,
+        "max": 240.0,
+        "max_inclusive": false
+      },
+      "tier": "Routine follow-up",
+      "title": "Borderline high total cholesterol (200-239 mg/dL)",
+      "why_template": "Your confirmed total cholesterol is {value} {unit}, falling in the NHLBI 200-239 mg/dL borderline-high category.",
+      "specialist_type": "Primary Care Physician",
+      "questions_for_doctor": [
+        "Looking at my LDL and HDL breakdown, does a total cholesterol of {value} {unit} increase my cardiovascular risk?",
+        "What dietary fat and fiber adjustments do you suggest before our next checkup?"
+      ],
+      "retest_window_months": 6,
+      "retest_window": "Commonly rechecked in about 6 months; ask your doctor",
+      "source_name": "NHLBI Blood Cholesterol / NCEP ATP III",
+      "source_url": "https://www.nhlbi.nih.gov/health/blood-cholesterol"
+    },
+    {
+      "id": "hdl_low_sex_specific",
+      "biomarkers": ["cholesterol_hdl"],
+      "condition": {
+        "unit": "mg/dL",
+        "sex_specific": {
+          "male": { "max": 40.0, "max_inclusive": false },
+          "female": { "max": 50.0, "max_inclusive": false },
+          "default": { "max": 40.0, "max_inclusive": false }
+        }
+      },
+      "tier": "Routine follow-up",
+      "title": "Low HDL cholesterol below sex-specific reference threshold",
+      "why_template": "Your confirmed HDL cholesterol is {value} {unit}, which is below the NHLBI cardiometabolic risk cutpoint (< 40 mg/dL for men; < 50 mg/dL metabolic-risk threshold for women).",
+      "specialist_type": "Primary Care Physician",
+      "questions_for_doctor": [
+        "Does my low HDL ({value} {unit}) pair with elevated triglycerides or blood sugar as part of metabolic risk?",
+        "What aerobic exercise or healthy-fat habits can help support my lipid balance?"
+      ],
+      "retest_window_months": 6,
+      "retest_window": "Commonly rechecked in about 6 months; ask your doctor",
+      "source_name": "NHLBI Blood Cholesterol / NCEP ATP III",
+      "source_url": "https://www.nhlbi.nih.gov/health/blood-cholesterol"
+    },
+    {
+      "id": "hemoglobin_severe_anaemia",
+      "biomarkers": ["hemoglobin"],
+      "condition": {
+        "unit": "g/dL",
+        "max": 8.0,
+        "max_inclusive": false
+      },
+      "tier": "Seek prompt medical advice",
+      "title": "Severe anaemia threshold (Hemoglobin < 8.0 g/dL)",
+      "why_template": "Your confirmed hemoglobin is {value} {unit}, which is below the WHO universal severe anaemia cutoff (< 8.0 g/dL / 80 g/L). Low values in this range require prompt medical evaluation for underlying causes and symptom safety.",
+      "specialist_type": "Physician / Urgent Medical Clinic or Hematologist",
+      "questions_for_doctor": [
+        "With hemoglobin at {value} {unit}, how urgently should I be examined in person?",
+        "Should we immediately check serum ferritin, iron studies, vitamin B12, folate, and reticulocytes?",
+        "What warning signs (dizziness, racing heart, breathlessness) require immediate emergency care?"
+      ],
+      "retest_window_months": 1,
+      "retest_window": "Prompt clinical review within days; repeat CBC commonly in 2-4 weeks or as directed by your doctor",
+      "source_name": "WHO Guideline on Haemoglobin Cutoffs to Define Anaemia (2024)",
+      "source_url": "https://www.who.int/publications/i/item/9789240088542"
+    },
+    {
+      "id": "hemoglobin_moderate_anaemia",
+      "biomarkers": ["hemoglobin"],
+      "condition": {
+        "unit": "g/dL",
+        "min": 8.0,
+        "min_inclusive": true,
+        "max": 11.0,
+        "max_inclusive": false
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "Moderate anaemia range (Hemoglobin 8.0-10.9 g/dL)",
+      "why_template": "Your confirmed hemoglobin is {value} {unit}, which falls in the WHO 2024 moderate anaemia band (8.0-10.9 g/dL for non-pregnant adults). Discussing nutritional or other causes with a clinician helps identify the right evaluation.",
+      "specialist_type": "Primary Care Physician / General Medicine",
+      "questions_for_doctor": [
+        "Looking at hemoglobin ({value} {unit}) alongside MCV and RDW, should we test serum ferritin, iron saturation, B12, and folate?",
+        "Do we need to investigate potential sources of blood loss or absorption issues?",
+        "When should we recheck CBC after starting any targeted nutritional or iron plan?"
+      ],
+      "retest_window_months": 2,
+      "retest_window": "Commonly rechecked in about 2-3 months; ask your doctor",
+      "source_name": "WHO Guideline on Haemoglobin Cutoffs to Define Anaemia (2024)",
+      "source_url": "https://www.who.int/publications/i/item/9789240088542"
+    },
+    {
+      "id": "hemoglobin_mild_anaemia",
+      "biomarkers": ["hemoglobin"],
+      "condition": {
+        "unit": "g/dL",
+        "sex_specific": {
+          "male": { "min": 11.0, "min_inclusive": true, "max": 13.0, "max_inclusive": false },
+          "female": { "min": 11.0, "min_inclusive": true, "max": 12.0, "max_inclusive": false },
+          "default": { "min": 11.0, "min_inclusive": true, "max": 12.0, "max_inclusive": false }
+        }
+      },
+      "tier": "Routine follow-up",
+      "title": "Mildly low hemoglobin (WHO mild anaemia band)",
+      "why_template": "Your confirmed hemoglobin is {value} {unit}, falling just below the WHO 2024 adult cutoff (13.0 g/dL for men; 12.0 g/dL for non-pregnant women).",
+      "specialist_type": "Primary Care Physician",
+      "questions_for_doctor": [
+        "Should we check ferritin, vitamin B12, and folate to see why hemoglobin is {value} {unit}?",
+        "Could dietary adjustments or a follow-up CBC help track this over the next 3 months?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 3 months; ask your doctor",
+      "source_name": "WHO Guideline on Haemoglobin Cutoffs to Define Anaemia (2024)",
+      "source_url": "https://www.who.int/publications/i/item/9789240088542"
+    },
+    {
+      "id": "platelets_severe_thrombocytopenia",
+      "biomarkers": ["platelets"],
+      "condition": {
+        "unit": "10^3/uL",
+        "max": 50.0,
+        "max_inclusive": false
+      },
+      "tier": "Seek prompt medical advice",
+      "title": "Low platelet count below 50 x 10^3/uL (bleeding-risk range)",
+      "why_template": "Your confirmed platelet count is {value} {unit} (under 50,000/uL). NHLBI guidance notes that platelet counts below 50,000/uL increase bleeding risk and require prompt clinical evaluation.",
+      "specialist_type": "Physician / Urgent Care or Hematologist",
+      "questions_for_doctor": [
+        "Should this platelet count ({value} {unit}) be repeated immediately with a peripheral smear to rule out lab clumping?",
+        "What medications (such as aspirin or NSAIDs) or high-impact activities should I avoid right now?",
+        "What bleeding signs would mean I need emergency attention?"
+      ],
+      "retest_window_months": 1,
+      "retest_window": "Prompt clinical review and repeat CBC within days; ask your doctor",
+      "source_name": "NHLBI - Thrombocytopenia",
+      "source_url": "https://www.nhlbi.nih.gov/health/thrombocytopenia"
+    },
+    {
+      "id": "platelets_low",
+      "biomarkers": ["platelets"],
+      "condition": {
+        "unit": "10^3/uL",
+        "min": 50.0,
+        "min_inclusive": true,
+        "max": 150.0,
+        "max_inclusive": false
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "Below-normal platelet count (50-149 x 10^3/uL)",
+      "why_template": "Your confirmed platelet count is {value} {unit}, which falls below the 150 x 10^3/uL lower limit cited by NHLBI.",
+      "specialist_type": "Primary Care Physician or Hematologist",
+      "questions_for_doctor": [
+        "Should we repeat the CBC or inspect a blood smear to verify whether {value} {unit} is a true reduction?",
+        "Could recent viral illness or medications explain this count?"
+      ],
+      "retest_window_months": 1,
+      "retest_window": "Commonly rechecked in about 1 month; ask your doctor",
+      "source_name": "NHLBI - Thrombocytopenia",
+      "source_url": "https://www.nhlbi.nih.gov/health/thrombocytopenia"
+    },
+    {
+      "id": "wbc_low_out_of_range",
+      "biomarkers": ["wbc"],
+      "condition": {
+        "unit": "10^3/uL",
+        "max": 4.5,
+        "max_inclusive": false
+      },
+      "tier": "Routine follow-up",
+      "title": "White blood cell count below typical adult range",
+      "why_template": "Your confirmed total WBC count is {value} {unit}, below the 4.5 x 10^3/uL lower reference cited by MedlinePlus.",
+      "specialist_type": "Primary Care Physician",
+      "questions_for_doctor": [
+        "Looking at my absolute neutrophil and lymphocyte counts, is a WBC of {value} {unit} clinically significant for me?",
+        "Could a recent viral infection or medication cause this transient dip?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 1-3 months; ask your doctor",
+      "source_name": "MedlinePlus - White Blood Count (WBC)",
+      "source_url": "https://medlineplus.gov/lab-tests/white-blood-count-wbc/"
+    },
+    {
+      "id": "wbc_high_out_of_range",
+      "biomarkers": ["wbc"],
+      "condition": {
+        "unit": "10^3/uL",
+        "min": 11.0,
+        "min_inclusive": false
+      },
+      "tier": "Routine follow-up",
+      "title": "White blood cell count above typical adult range",
+      "why_template": "Your confirmed total WBC count is {value} {unit}, above the 11.0 x 10^3/uL upper reference cited by MedlinePlus (commonly linked to infection, inflammation, stress, or medications).",
+      "specialist_type": "Primary Care Physician",
+      "questions_for_doctor": [
+        "Do my differential counts (neutrophils, lymphocytes, eosinophils) clarify why WBC is {value} {unit}?",
+        "Could recent infection, smoking, or corticosteroids explain this elevation, and when should we repeat CBC?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 1-3 months; ask your doctor",
+      "source_name": "MedlinePlus - White Blood Count (WBC)",
+      "source_url": "https://medlineplus.gov/lab-tests/white-blood-count-wbc/"
+    },
+    {
+      "id": "egfr_severe_g4_g5",
+      "biomarkers": ["egfr"],
+      "condition": {
+        "unit": "mL/min/1.73m2",
+        "max": 30.0,
+        "max_inclusive": false
+      },
+      "tier": "Seek prompt medical advice",
+      "title": "Significantly reduced eGFR (< 30 mL/min/1.73m2)",
+      "why_template": "Your confirmed eGFR is {value} {unit}. KDIGO 2024 CKD guidelines identify eGFR below 30 mL/min/1.73m2 as a primary threshold for specialist nephrology referral and medication dose review.",
+      "specialist_type": "Nephrologist (Kidney Specialist)",
+      "questions_for_doctor": [
+        "Given eGFR of {value} {unit}, should I arrange a specialist nephrology consultation promptly?",
+        "Which current prescriptions or over-the-counter pain relievers (like NSAIDs) need adjustment for kidney safety?",
+        "Should we check urine albumin-to-creatinine ratio (uACR), potassium, bicarbonate, and blood pressure together?"
+      ],
+      "retest_window_months": 1,
+      "retest_window": "Prompt nephrology review and repeat renal panel; commonly monitored every 1-3 months or per specialist",
+      "source_name": "KDIGO 2024 Clinical Practice Guideline for CKD",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/38490803/"
+    },
+    {
+      "id": "egfr_moderate_g3",
+      "biomarkers": ["egfr"],
+      "condition": {
+        "unit": "mL/min/1.73m2",
+        "min": 30.0,
+        "min_inclusive": true,
+        "max": 60.0,
+        "max_inclusive": false
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "Reduced eGFR (30-59 mL/min/1.73m2 screening band)",
+      "why_template": "Your confirmed eGFR is {value} {unit}, below the 60 mL/min/1.73m2 KDIGO 2024 threshold. KDIGO advises confirming persistence over > 3 months and assessing urine albumin (uACR).",
+      "specialist_type": "Primary Care Physician (with Nephrology advice as needed)",
+      "questions_for_doctor": [
+        "Should we repeat eGFR and add a urine albumin-to-creatinine ratio (uACR) to complete the KDIGO assessment?",
+        "Do any of my medications or supplements affect creatinine/eGFR, or need dose adjustment?",
+        "How should we monitor blood pressure and blood sugar to protect kidney function?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 3 months to assess persistence; ask your doctor",
+      "source_name": "KDIGO 2024 Clinical Practice Guideline for CKD",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/38490803/"
+    },
+    {
+      "id": "creatinine_above_reference",
+      "biomarkers": ["creatinine"],
+      "condition": {
+        "unit": "mg/dL",
+        "sex_specific": {
+          "male": { "min": 1.3, "min_inclusive": false },
+          "female": { "min": 1.1, "min_inclusive": false },
+          "default": { "min": 1.3, "min_inclusive": false }
+        }
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "Serum creatinine above typical adult reference range",
+      "why_template": "Your confirmed serum creatinine is {value} {unit}, which exceeds the MedlinePlus typical adult upper limit (1.3 mg/dL men; up to 1.1 mg/dL women). Because creatinine depends on muscle mass and hydration, pairing it with eGFR and urine albumin gives clearer kidney context.",
+      "specialist_type": "Primary Care Physician or Nephrologist",
+      "questions_for_doctor": [
+        "Can we calculate my eGFR and check a urine albumin-to-creatinine ratio alongside creatinine ({value} {unit})?",
+        "Could dehydration, high protein intake, intense workouts, or creatine supplements have influenced this reading?",
+        "Should we avoid NSAIDs (like ibuprofen) until we repeat renal testing?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 1-3 months; ask your doctor",
+      "source_name": "MedlinePlus - Creatinine Test & KDIGO 2024 CKD Guideline",
+      "source_url": "https://medlineplus.gov/lab-tests/creatinine-test/"
+    },
+    {
+      "id": "alt_severe_acute",
+      "biomarkers": ["alt_sgpt"],
+      "condition": {
+        "unit": "U/L",
+        "sex_specific": {
+          "male": { "min": 495.0, "min_inclusive": false },
+          "female": { "min": 375.0, "min_inclusive": false },
+          "default": { "min": 495.0, "min_inclusive": false }
+        }
+      },
+      "tier": "Seek prompt medical advice",
+      "title": "Severe ALT elevation (> 15x ACG upper limit of normal)",
+      "why_template": "Your confirmed ALT is {value} {unit}, exceeding 15 times the ACG healthy upper limit (33 U/L men; 25 U/L women). ACG guidelines advise prompt medical evaluation for acute liver injury.",
+      "specialist_type": "Physician / Urgent Medical Clinic or Hepatologist",
+      "questions_for_doctor": [
+        "With ALT at {value} {unit}, how urgently should I be evaluated for acute hepatitis, medication/acetaminophen injury, or biliary obstruction?",
+        "Should we review every prescription, over-the-counter painkiller, and herbal supplement I took recently?"
+      ],
+      "retest_window_months": 1,
+      "retest_window": "Immediate/same-day medical review and repeat liver panel per physician",
+      "source_name": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/27995906/"
+    },
+    {
+      "id": "alt_moderate_elevation",
+      "biomarkers": ["alt_sgpt"],
+      "condition": {
+        "unit": "U/L",
+        "sex_specific": {
+          "male": { "min": 66.0, "min_inclusive": true, "max": 495.0, "max_inclusive": true },
+          "female": { "min": 50.0, "min_inclusive": true, "max": 375.0, "max_inclusive": true },
+          "default": { "min": 66.0, "min_inclusive": true, "max": 495.0, "max_inclusive": true }
+        }
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "Elevated ALT (>= 2x ACG healthy upper limit)",
+      "why_template": "Your confirmed ALT is {value} {unit}, at least twice the ACG healthy upper limit (33 U/L men; 25 U/L women). ACG guidance recommends structured clinical evaluation for metabolic fatty liver, medications/supplements, or viral hepatitis.",
+      "specialist_type": "Primary Care Physician or Gastroenterologist / Hepatologist",
+      "questions_for_doctor": [
+        "Could metabolic fatty liver, alcohol, medications, or viral hepatitis explain an ALT of {value} {unit}?",
+        "Should we check hepatitis B/C serologies or an abdominal ultrasound?",
+        "Which supplements or medications should I review or pause safely?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 1-3 months; ask your doctor",
+      "source_name": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/27995906/"
+    },
+    {
+      "id": "alt_borderline_elevation",
+      "biomarkers": ["alt_sgpt"],
+      "condition": {
+        "unit": "U/L",
+        "sex_specific": {
+          "male": { "min": 33.0, "min_inclusive": false, "max": 66.0, "max_inclusive": false },
+          "female": { "min": 25.0, "min_inclusive": false, "max": 50.0, "max_inclusive": false },
+          "default": { "min": 33.0, "min_inclusive": false, "max": 66.0, "max_inclusive": false }
+        }
+      },
+      "tier": "Routine follow-up",
+      "title": "Borderline ALT above ACG healthy normal limit",
+      "why_template": "Your confirmed ALT is {value} {unit}, modestly above the ACG healthy normal threshold (33 U/L men; 25 U/L women).",
+      "specialist_type": "Primary Care Physician",
+      "questions_for_doctor": [
+        "Even though {value} {unit} is a mild elevation, should we monitor it alongside metabolic risk factors?",
+        "Could recent strenuous exercise, herbal teas/supplements, or weight changes contribute?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 3 months; ask your doctor",
+      "source_name": "ACG Clinical Guideline: Evaluation of Abnormal Liver Chemistries",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/27995906/"
+    },
+    {
+      "id": "ast_moderate_elevation",
+      "biomarkers": ["ast_sgot"],
+      "condition": {
+        "unit": "U/L",
+        "min": 66.0,
+        "min_inclusive": true
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "Elevated AST (>= 2x typical adult reference upper limit)",
+      "why_template": "Your confirmed AST is {value} {unit}, at least twice the 33 U/L upper limit cited by MedlinePlus. Evaluating AST alongside ALT and muscle/medication history helps identify liver vs. muscle sources.",
+      "specialist_type": "Primary Care Physician or Gastroenterologist",
+      "questions_for_doctor": [
+        "Should we compare my AST ({value} {unit}) against ALT and check creatine kinase if I exercised strenuously?",
+        "Do we need viral hepatitis testing or a liver ultrasound?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 1-3 months; ask your doctor",
+      "source_name": "MedlinePlus - AST Test & ACG Abnormal Liver Chemistries Guideline",
+      "source_url": "https://medlineplus.gov/lab-tests/ast-test/"
+    },
+    {
+      "id": "ast_borderline_elevation",
+      "biomarkers": ["ast_sgot"],
+      "condition": {
+        "unit": "U/L",
+        "min": 33.0,
+        "min_inclusive": false,
+        "max": 66.0,
+        "max_inclusive": false
+      },
+      "tier": "Routine follow-up",
+      "title": "Mildly elevated AST above typical reference upper limit",
+      "why_template": "Your confirmed AST is {value} {unit}, mildly above the 33 U/L adult upper reference listed on MedlinePlus.",
+      "specialist_type": "Primary Care Physician",
+      "questions_for_doctor": [
+        "Could heavy resistance exercise before the blood draw have raised AST to {value} {unit}?",
+        "Should we repeat liver enzymes in 1-3 months to confirm return to baseline?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 3 months; ask your doctor",
+      "source_name": "MedlinePlus - AST Test",
+      "source_url": "https://medlineplus.gov/lab-tests/ast-test/"
+    },
+    {
+      "id": "bilirubin_total_elevated",
+      "biomarkers": ["bilirubin_total"],
+      "condition": {
+        "unit": "mg/dL",
+        "min": 1.2,
+        "min_inclusive": false
+      },
+      "tier": "Routine follow-up",
+      "title": "Total bilirubin above typical adult reference range",
+      "why_template": "Your confirmed total bilirubin is {value} {unit}, above the 1.2 mg/dL upper range cited on MedlinePlus. ACG guidelines advise checking direct vs. indirect bilirubin fractions with a clinician.",
+      "specialist_type": "Primary Care Physician or Gastroenterologist",
+      "questions_for_doctor": [
+        "Should we order fractionated (direct and indirect) bilirubin to distinguish benign variants like Gilbert syndrome from liver or bile duct issues?",
+        "Does {value} {unit} correlate with my ALT, AST, or hemoglobin results?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 3 months; ask your doctor",
+      "source_name": "MedlinePlus - Bilirubin Test & ACG Liver Chemistries Guideline",
+      "source_url": "https://medlineplus.gov/lab-tests/bilirubin-blood-test/"
+    },
+    {
+      "id": "crp_acute_repeat",
+      "biomarkers": ["crp"],
+      "condition": {
+        "unit": "mg/L",
+        "min": 10.0,
+        "min_inclusive": false
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "Markedly elevated hs-CRP (> 10 mg/L — possible acute inflammation)",
+      "why_template": "Your confirmed hs-CRP is {value} {unit}. CDC/AHA guidance states values above 10 mg/L commonly reflect acute infection or non-cardiovascular inflammation and advises evaluating for an acute source and repeating after recovery.",
+      "specialist_type": "Primary Care Physician",
+      "questions_for_doctor": [
+        "Could a recent infection, dental/sinus flare, injury, or autoimmune issue explain an hs-CRP of {value} {unit}?",
+        "Should we repeat hs-CRP about 2 weeks after any acute symptoms resolve to check baseline status?"
+      ],
+      "retest_window_months": 1,
+      "retest_window": "Commonly rechecked in about 1 month (or ~2 weeks after recovery); ask your doctor",
+      "source_name": "CDC/AHA Scientific Statement: Markers of Inflammation and CVD (Pearson et al., 2003)",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/12551878/"
+    },
+    {
+      "id": "crp_elevated_cv_risk",
+      "biomarkers": ["crp"],
+      "condition": {
+        "unit": "mg/L",
+        "min": 3.0,
+        "min_inclusive": false,
+        "max": 10.0,
+        "max_inclusive": true
+      },
+      "tier": "Discuss with a doctor soon",
+      "title": "Elevated hs-CRP (> 3.0 mg/L CDC/AHA high-risk category)",
+      "why_template": "Your confirmed hs-CRP is {value} {unit}, which falls in the CDC/AHA > 3.0 mg/L category associated with higher systemic vascular inflammation.",
+      "specialist_type": "Primary Care Physician or Preventive Cardiologist",
+      "questions_for_doctor": [
+        "Was any recent cold, dental irritation, or joint soreness present that might nudge hs-CRP to {value} {unit}?",
+        "How does this hs-CRP interact with my lipids and fasting glucose when planning prevention?",
+        "Should we repeat hs-CRP in 3 months alongside sleep, gum-health, and lifestyle review?"
+      ],
+      "retest_window_months": 3,
+      "retest_window": "Commonly rechecked in about 3 months; ask your doctor",
+      "source_name": "CDC/AHA Scientific Statement: Markers of Inflammation and CVD (Pearson et al., 2003)",
+      "source_url": "https://pubmed.ncbi.nlm.nih.gov/12551878/"
+    }
+  ]
+}

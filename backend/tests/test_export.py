@@ -13,6 +13,7 @@ from app.schemas.biomarker import (
     ReferenceRange,
     PhenoAgeResult,
     RiskFlagItem,
+    NextStepItem,
 )
 
 
@@ -177,3 +178,43 @@ def test_api_export_fhir_endpoint(sample_export_request: ClinicalExportRequest):
     data = response.json()
     assert data["resourceType"] == "Bundle"
     assert data["type"] == "collection"
+
+
+def test_generate_clinician_pdf_includes_next_steps(sample_export_request: ClinicalExportRequest):
+    from app.core.exporter import generate_clinician_pdf
+
+    sample_export_request.next_steps = [
+        NextStepItem(
+            rule_id="glucose_prediabetes_range",
+            tier="Routine follow-up",
+            title="Fasting glucose in the 100-125 mg/dL impaired fasting range",
+            biomarkers=["glucose_fasting"],
+            observed_value="114 mg/dL",
+            why="Confirmed fasting glucose is 114 mg/dL.",
+            specialist_type="Primary Care Physician",
+            questions_for_doctor=["Should we also check HbA1c?"],
+            retest_window="Commonly rechecked in about 6 months; ask your doctor",
+            source_name="ADA Standards of Care in Diabetes (2025)",
+            source_url="https://pmc.ncbi.nlm.nih.gov/articles/PMC11635041/",
+        ),
+        NextStepItem(
+            rule_id="crp_elevated_cv_risk",
+            tier="Discuss with a doctor soon",
+            title="Elevated hs-CRP (> 3.0 mg/L)",
+            biomarkers=["crp"],
+            observed_value="3.2 mg/L",
+            why="Confirmed hs-CRP is 3.2 mg/L.",
+            specialist_type="Preventive Cardiologist",
+            questions_for_doctor=["Should we repeat hs-CRP after lifestyle review?"],
+            retest_window="Commonly rechecked in about 3 months; ask your doctor",
+            source_name="CDC/AHA Pearson et al. (2003)",
+            source_url="https://pubmed.ncbi.nlm.nih.gov/12551878/",
+        ),
+    ]
+    pdf_bytes = generate_clinician_pdf(sample_export_request)
+    with pdfplumber.open(io.BytesIO(pdf_bytes)) as pdf:
+        assert len(pdf.pages) == 1
+        text = pdf.pages[0].extract_text()
+        assert "Recommended Next Steps" in text
+        assert "Discuss with a doctor soon" in text
+        assert "Preventive Cardiologist" in text

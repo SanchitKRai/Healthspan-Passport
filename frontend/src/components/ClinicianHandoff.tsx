@@ -34,6 +34,7 @@ export default function ClinicianHandoff({
       phenoage: analysis.phenoage,
       biomarkers: analysis.normalized_biomarkers,
       risk_flags: analysis.risk_flags,
+      next_steps: analysis.next_steps || [],
       questions_for_doctor: explanation?.questions_for_doctor_en || [
         "Based on these biomarker results, do you recommend measuring HbA1c to evaluate insulin resistance?",
         "Given the current hs-CRP level, what further cardiovascular or inflammatory evaluation do you advise?",
